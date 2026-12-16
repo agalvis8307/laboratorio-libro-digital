@@ -1,1 +1,30 @@
 :root{--bs-link-color:#056860}h1,h2,h3,.sidebar-title{color:#103d4d;letter-spacing:-.02em}h1{font-family:Georgia,serif}p{line-height:1.65}.lab{padding:1em;background:#f0f8f6;border-top:4px solid #0b766b;border-radius:6px}.lab label{font-weight:bold;color:#0a514e}.lab output{font-variant-numeric:tabular-nums}#phi,#plot{width:100%;accent-color:#08776c;margin:.5em 0}#plot{display:block}#r,#py{border:0;background:#066960;color:white;border-radius:5px;padding:.55em 1em}#r:disabled,#py:disabled{opacity:.6}#rr,#pyr,#result{font-size:.94rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}math[display=block]{overflow-x:auto;max-width:100%;padding:.25em 0}
+:root{--petrol:#083f46;--ink:#17353d;--gold:#ffc478}
+main.content{color:var(--ink);font-size:1.05rem}
+main h2,main h3{font-family:Georgia,serif;font-weight:normal}
+main h2{margin-top:2.2rem;padding-bottom:.6em;border-color:#b8d4d0}
+main h1{font-weight:normal;line-height:1.1}
+.sidebar-title{font:1.3rem/1.25 Georgia,serif;border-top:4px solid #0d6968;padding-top:1rem}
+#quarto-document-content:has(.cover)>#title-block-header,#presentación>h1.unnumbered,body:has(.cover) #quarto-margin-sidebar,body:has(.cover) .page-navigation{display:none}
+.cover{background:#083f46;color:white;padding:clamp(18px,5vw,44px);padding-bottom:20px;margin:0 0 1.1rem;overflow:hidden}
+.cover h1{color:#fffaf0;font:normal clamp(1.9rem,5vw,3.55rem)/1.06 Georgia,serif;letter-spacing:-.035em;margin:1.6rem 0 1rem}
+.cover svg{display:block;width:100%;margin:1rem 0 0}
+.label,.cap{font:bold .74rem/1.4 system-ui;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.cap{display:flex;gap:6px;justify-content:space-between;flex-wrap:wrap;color:#deefed;font-size:.67rem;letter-spacing:.07em}
+.cap span{color:var(--gold)}.by{font-size:1.02rem;color:#e3f4f2}
+.links,.ruta{display:flex;gap:.8rem;flex-wrap:wrap;margin:1rem 0 1.6rem}
+.links a,.ruta a{font-weight:600;text-decoration:none;color:#095c59;padding:.62em 1em;border:1px solid #83b4ae;font-size:.96rem}
+.links a:first-child,.links a:hover,.ruta a:hover{color:white;background:#075f5d}
+.ruta{display:grid;gap:0}.ruta a{border-width:0 0 1px}.ruta b{margin-right:1rem}
+.lab .label{color:#08615e;margin-bottom:.75rem}.lab{border-radius:0;padding:clamp(12px,3vw,24px)}
+.lab label{display:block}.lab output{float:right}#phi{margin-bottom:0;cursor:pointer}
+.limits,.leyenda{display:flex;justify-content:space-between;font-size:.82rem;color:#294c52}
+.lab .mirror{margin:1rem 0;font-size:.93rem;font-weight:500}.mirror input{accent-color:#076961}
+.leyenda{justify-content:flex-start;gap:1.3rem;font-weight:700;flex-wrap:wrap;margin:1rem 0}
+#actual{color:#005d56}#opuesto{color:#a3451a}
+#plot{color:#234646;overflow:visible}.lab details{border-top:1px solid #98beba;padding-top:.7rem;margin-top:1rem}
+.lab summary{font-weight:600;color:#0c5552;cursor:pointer}.tabla{overflow-x:auto}
+.tabla table{font-size:.87rem;width:100%;text-align:right;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tabla td,.tabla th{border-bottom:1px solid #bdd6d2;padding:.4em}
+#rr,#pyr{margin-top:.8em}#rr:not(:empty),#pyr:not(:empty){padding:1em;background:#f0f8f6}
+@media(max-width:550px){.links{gap:.45em}.links a{font-size:.88rem;padding:.65em}.cover .by{font-size:.9rem}.cover .cap{font-size:.6rem}.tabla table{font-size:.76rem}.tabla td,.tabla th{padding:.24em}main.content{font-size:1rem}}
