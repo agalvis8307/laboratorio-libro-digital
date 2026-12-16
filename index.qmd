@@ -1,0 +1,7 @@
+# Laboratorio de series de tiempo {.unnumbered}
+
+¿Cuánto tarda una serie en volver a su media después de una subida inesperada? Consideremos una empresa que cobra, en promedio, 100 mil dólares mensuales. Este mes cobra 120 mil. ¿Qué importe debería prever para el próximo mes?
+
+En este [capítulo experimental](persistencia.qmd) se estudia cómo la persistencia afecta el pronóstico y su incertidumbre. Al terminar, podrás explicar qué implica un coeficiente negativo y comprobar los resultados en R y Python.
+
+Los datos son ilustrativos. Todos los importes se expresan en miles de dólares. El PDF contiene el desarrollo matemático y el código. En la versión web puedes modificar el modelo y ejecutar los cálculos desde el navegador.

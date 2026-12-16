@@ -1,0 +1,86 @@
+# ¿Cuánto persiste una sorpresa?
+
+## Del dato al modelo
+
+Si el mes pasado los cobros superan la media en 20 y la empresa conserva el 70 % de esa diferencia, el pronóstico para este mes es $100+0{,}7(20)=114$. En el mes siguiente, el exceso esperado se reduce a $0{,}7(14)=9{,}8$.
+
+Consideremos un modelo autorregresivo de orden uno con parámetros conocidos. La media de largo plazo es $\mu=100$ y la desviación estándar de las innovaciones es $\sigma=5$. Cada innovación es independiente de la historia de la serie.
+
+$$
+Y_t-\mu=\phi(Y_{t-1}-\mu)+\varepsilon_t,
+\qquad |\phi|<1.
+$$
+
+Suponemos que las innovaciones son independientes e idénticamente distribuidas con distribución normal de media cero y varianza $\sigma^2$. El parámetro $\phi$ mide qué fracción de la desviación respecto de la media se transmite al siguiente período.
+
+## Pronóstico e incertidumbre
+
+Al sustituir la ecuación del modelo sucesivamente, obtenemos
+
+$$
+Y_{t+h}-\mu=\phi^h(Y_t-\mu)
++\sum_{j=0}^{h-1}\phi^j\varepsilon_{t+h-j}.
+$$
+
+Como las innovaciones futuras tienen esperanza condicional cero, el pronóstico que minimiza el error cuadrático esperado es
+
+$$
+\widehat Y_{t+h\mid t}=\mu+\phi^h(Y_t-\mu).
+$$
+
+Por independencia, la varianza del error de pronóstico es la suma de las varianzas de las innovaciones ponderadas.
+
+$$
+s_h^2=\sigma^2\sum_{j=0}^{h-1}\phi^{2j}
+=\sigma^2\frac{1-\phi^{2h}}{1-\phi^2}.
+$$
+
+El intervalo de predicción puntual del 95 % se aproxima por $\widehat Y_{t+h\mid t}\pm 1{,}96s_h$. El intervalo corresponde a cada horizonte por separado. La cobertura conjunta de toda la trayectoria puede ser menor.
+
+## Trayectoria de los cobros
+
+Con $Y_t=120$ y $\phi=0{,}7$, el pronóstico a un mes es 114. El intervalo va de 104,20 a 123,80. A seis meses, el pronóstico baja a 102,35. A medida que aumenta el horizonte, el efecto del dato inicial se desvanece y la varianza se aproxima a la varianza incondicional.
+
+```{=html}
+<div class="lab">
+<label for="phi">Persistencia (φ) <output id="value"></output></label>
+<input id="phi" type="range" min="-0.95" max="0.95" step="0.05" value="0.70">
+<svg id="plot" role="img" aria-label="Pronósticos de cobros para doce meses con intervalos de predicción"></svg>
+<div id="result" aria-live="polite"></div>
+</div>
+```
+
+## Comprobación en R y Python
+
+Los siguientes programas calculan los pronósticos de los próximos doce meses. En la versión web, cada botón utiliza el valor seleccionado en el gráfico. La primera ejecución descarga el motor de cálculo correspondiente y requiere conexión a internet.
+
+### R {#lenguaje-r}
+
+```r
+phi <- 0.7
+h <- 1:12
+round(100 + 20 * phi^h, 2)
+```
+
+```{=html}
+<button id="r">Ejecutar en R</button><p role="status" id="rr"></p>
+```
+
+### Python
+
+```python
+phi = 0.7
+[round(100 + 20 * phi**h, 2)
+ for h in range(1, 13)]
+```
+
+```{=html}
+<button id="py">Ejecutar en Python</button><p role="status" id="pyr"></p>
+<script src="laboratorio.js" defer></script>
+```
+
+## Ejercicio
+
+Compara $\phi=0{,}7$ con $\phi=-0{,}7$. ¿En qué meses coinciden los pronósticos? ¿Qué ocurre con la amplitud de los intervalos?
+
+**Comprobación.** En los horizontes pares los pronósticos coinciden. En los impares quedan a lados opuestos de la media. La amplitud coincide en todos los horizontes porque la varianza depende de potencias pares de $\phi$.

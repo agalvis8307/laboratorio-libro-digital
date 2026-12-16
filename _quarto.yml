@@ -1,0 +1,20 @@
+project:
+  type: book
+  output-dir: _book
+  resources: [laboratorio.js]
+book:
+  title: "Pronósticos con series de tiempo"
+  author: "Andrés Alejandro Galvis Correa"
+  chapters: [index.qmd, persistencia.qmd]
+  downloads: [pdf]
+  output-file: pronosticos
+lang: es
+format:
+  html:
+    theme: default
+    css: estilo.css
+    html-math-method: mathml
+  typst:
+    papersize: a4
+    fontsize: 12pt
+    toc: false
