@@ -11,11 +11,12 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
-  publicar:
+  compilar:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: read
+    outputs:
+      paquete: ${{ steps.nombre.outputs.paquete }}
     steps:
       - uses: actions/checkout@v4
       - uses: quarto-dev/quarto-actions/setup@v2
@@ -23,8 +24,21 @@ jobs:
           version: '1.11.9'
       - run: quarto render
       - run: test -s _book/pronosticos.pdf && test -s _book/persistencia.html && test -s _book/laboratorio.js
+      - run: test -s _book/curvas.svg && cmp portada.html _book/index.html
+      - id: nombre
+        run: echo "paquete=libro-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v4
         with:
+          name: ${{ steps.nombre.outputs.paquete }}
           path: _book
+  publicar:
+    needs: compilar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ needs.compilar.outputs.paquete }}
