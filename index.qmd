@@ -1,52 +1,9 @@
 # Presentación {.unnumbered}
 
-```{=html}
-<div class="cover">
-<div class="label">Econometría &nbsp; / &nbsp; Cuaderno 01</div>
-<h1>Pronósticos con<br>series de tiempo</h1>
-<div class="by">Andrés Alejandro Galvis Correa</div>
-<svg viewBox="0 0 720 204" role="img" aria-label="Diecinueve trayectorias que convergen hacia la media con diferentes grados de persistencia positiva">
-<g fill="none">
-<polyline points="0,27.00 60,167.60 120,174.63 180,174.98 240,175.00 300,175.00 360,175.00 420,175.00 480,175.00 540,175.00 600,175.00 660,175.00 720,175.00" stroke="#65c5ba" stroke-opacity=".48" stroke-width="1.4"/>
-<polyline points="0,27.00 60,160.20 120,173.52 180,174.85 240,174.99 300,175.00 360,175.00 420,175.00 480,175.00 540,175.00 600,175.00 660,175.00 720,175.00" stroke="#65c5ba" stroke-opacity=".48" stroke-width="1.4"/>
-<polyline points="0,27.00 60,152.80 120,171.67 180,174.50 240,174.93 300,174.99 360,175.00 420,175.00 480,175.00 540,175.00 600,175.00 660,175.00 720,175.00" stroke="#65c5ba" stroke-opacity=".48" stroke-width="1.4"/>
-<polyline points="0,27.00 60,145.40 120,169.08 180,173.82 240,174.76 300,174.95 360,174.99 420,175.00 480,175.00 540,175.00 600,175.00 660,175.00 720,175.00" stroke="#65c5ba" stroke-opacity=".48" stroke-width="1.4"/>
-<polyline points="0,27.00 60,138.00 120,165.75 180,172.69 240,174.42 300,174.86 360,174.96 420,174.99 480,175.00 540,175.00 600,175.00 660,175.00 720,175.00" stroke="#65c5ba" stroke-opacity=".48" stroke-width="1.4"/>
-<polyline points="0,27.00 60,130.60 120,161.68 180,171.00 240,173.80 300,174.64 360,174.89 420,174.97 480,174.99 540,175.00 600,175.00 660,175.00 720,175.00" stroke="#65c5ba" stroke-opacity=".48" stroke-width="1.4"/>
-<polyline points="0,27.00 60,123.20 120,156.87 180,168.65 240,172.78 300,174.22 360,174.73 420,174.90 480,174.97 540,174.99 600,175.00 660,175.00 720,175.00" stroke="#65c5ba" stroke-opacity=".48" stroke-width="1.4"/>
-<polyline points="0,27.00 60,115.80 120,151.32 180,165.53 240,171.21 300,173.48 360,174.39 420,174.76 480,174.90 540,174.96 600,174.98 660,174.99 720,175.00" stroke="#65c5ba" stroke-opacity=".48" stroke-width="1.4"/>
-<polyline points="0,27.00 60,108.40 120,145.03 180,161.51 240,168.93 300,172.27 360,173.77 420,174.45 480,174.75 540,174.89 600,174.95 660,174.98 720,174.99" stroke="#65c5ba" stroke-opacity=".48" stroke-width="1.4"/>
-<polyline points="0,27.00 60,101.00 120,138.00 180,156.50 240,165.75 300,170.38 360,172.69 420,173.84 480,174.42 540,174.71 600,174.86 660,174.93 720,174.96" stroke="#65c5ba" stroke-opacity=".48" stroke-width="1.4"/>
-<polyline points="0,27.00 60,93.60 120,130.23 180,150.38 240,161.46 300,167.55 360,170.90 420,172.75 480,173.76 540,174.32 600,174.63 660,174.79 720,174.89" stroke="#65c5ba" stroke-opacity=".48" stroke-width="1.4"/>
-<polyline points="0,27.00 60,86.20 120,121.72 180,143.03 240,155.82 300,163.49 360,168.09 420,170.86 480,172.51 540,173.51 600,174.11 660,174.46 720,174.68" stroke="#65c5ba" stroke-opacity=".48" stroke-width="1.4"/>
-<polyline points="0,27.00 60,78.80 120,112.47 180,134.36 240,148.58 300,157.83 360,163.84 420,167.74 480,170.28 540,171.93 600,173.01 660,173.70 720,174.16" stroke="#65c5ba" stroke-opacity=".48" stroke-width="1.4"/>
-<polyline points="0,27.00 60,71.40 120,102.48 180,124.24 240,139.47 300,150.13 360,157.59 420,162.81 480,166.47 540,169.03 600,170.82 660,172.07 720,172.95" stroke="#65c5ba" stroke-opacity=".48" stroke-width="1.4"/>
-<polyline points="0,27.00 60,64.00 120,91.75 180,112.56 240,128.17 300,139.88 360,148.66 420,155.24 480,160.18 540,163.89 600,166.67 660,168.75 720,170.31" stroke="#65c5ba" stroke-opacity=".48" stroke-width="1.4"/>
-<polyline points="0,27.00 60,56.60 120,80.28 180,99.22 240,114.38 300,126.50 360,136.20 420,143.96 480,150.17 540,155.14 600,159.11 660,162.29 720,164.83" stroke="#65c5ba" stroke-opacity=".48" stroke-width="1.4"/>
-<polyline points="0,27.00 60,49.20 120,68.07 180,84.11 240,97.74 300,109.33 360,119.18 420,127.55 480,134.67 540,140.72 600,145.86 660,150.23 720,153.95" stroke="#65c5ba" stroke-opacity=".48" stroke-width="1.4"/>
-<polyline points="0,27.00 60,41.80 120,55.12 180,67.11 240,77.90 300,87.61 360,96.35 420,104.21 480,111.29 540,117.66 600,123.40 660,128.56 720,133.20" stroke="#65c5ba" stroke-opacity=".48" stroke-width="1.4"/>
-<polyline points="0,27.00 60,34.40 120,41.43 180,48.11 240,54.45 300,60.48 360,66.21 420,71.65 480,76.81 540,81.72 600,86.39 660,90.82 720,95.03" stroke="#65c5ba" stroke-opacity=".48" stroke-width="1.4"/>
-<path d="M0 175H720" stroke="#fff" opacity=".65" stroke-dasharray="6 6"/>
-<polyline points="0,27.00 60,71.40 120,102.48 180,124.24 240,139.47 300,150.13 360,157.59 420,162.81 480,166.47 540,169.03 600,170.82 660,172.07 720,172.95" stroke="#ffc478" stroke-width="4"/>
-</g>
-</svg>
-<div class="cap">Retorno a la media <span>φ = 0,70 en dorado</span></div>
-</div>
-<div class="links"><a href="persistencia.html">Leer el capítulo 1 →</a><a href="pronosticos.pdf">Descargar PDF ↓</a></div>
-```
-
 ## ¿Cuánto dura un aumento inesperado?
 
 Una empresa cobra en promedio 100 mil dólares al mes. Este mes cobra 120 mil. Si debe preparar su presupuesto, ¿qué importe conviene prever para el próximo mes?
 
 En el primer capítulo estudiamos cómo cambia la respuesta según la persistencia de los cobros. El ejemplo utiliza datos ilustrativos y expresa los importes en miles de dólares.
-
-```{=html}
-<nav class="ruta" aria-label="Accesos al capítulo">
-<a href="persistencia.html#modelo"><b>01</b> Del dato al modelo</a>
-<a href="persistencia.html#trayectorias"><b>02</b> Comparar pronósticos</a>
-<a href="persistencia.html#programas"><b>03</b> Calcular en R y Python</a>
-</nav>
-```
 
 El PDF incluye la explicación, las ecuaciones y el código. En la edición web puedes modificar los parámetros y ejecutar los programas sin instalar software.

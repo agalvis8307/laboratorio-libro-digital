@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#083f46">
+<title>Pronósticos con series de tiempo · Andrés Alejandro Galvis Correa</title>
+<meta name="description" content="Capítulo piloto de econometría con pronósticos interactivos y código en R y Python.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#083f46;--teal:#075f5d;--paper:#faf9f6;--gold:#efc783;--rule:#ced9d5;--serif:Georgia,"Times New Roman",serif}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid #bc7e20;outline-offset:5px}
+a:hover{color:#01736c;text-decoration:underline;text-underline-offset:5px}
+.wrap{width:min(1100px,90%);margin:auto}
+header,footer,.brand,nav,.actions,.byline,.stamp,.name{display:flex;align-items:center}
+header,footer,.stamp,.name{justify-content:space-between}
+header{padding:21px 0;border-bottom:1px solid var(--rule)}
+.brand{gap:12px;font:600 1.22rem var(--serif);letter-spacing:-.02em}
+.brand svg{width:43px}
+nav{gap:32px;font-size:.9rem}
+.hero{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:6%;padding:clamp(38px,5vw,72px) 0}
+.book{position:relative;isolation:isolate;width:min(81%,353px);aspect-ratio:210/297;margin:0 auto;background:#083f46;color:#fffaf0;container-type:inline-size;border-radius:2px 4px 4px 2px;box-shadow:0 1px 2px #132d3140,1px 3px #f7f1df,2px 4px #bdb6a7,3px 6px #f6f0db,4px 7px #aca899,5px 9px #134244,6px 20px 22px #193b3f26,14px 30px 48px #123e421a}
+.book:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#00191966,transparent 1%,#90e6d514 2.6%,#00151550 3.2%,transparent 4.7%,transparent 97%,#00171724)}
+.stamp,.name,.booktitle,.sub{position:absolute;left:8.1%;right:8.1%}
+.stamp{top:6.1%;font-size:2.35cqw;letter-spacing:.21em;color:var(--gold);padding-bottom:2.5%;border-bottom:1px solid #efc78399}
+.booktitle{top:16.4%;font:9.5cqw/1.14 var(--serif);letter-spacing:-.03em}
+.sub{top:36.2%;color:var(--gold);font:3.85cqw var(--serif)}
+.book img{width:100%;position:absolute;top:42.1%;left:0}
+.name{top:88.8%;padding-top:3.6%;font:3.35cqw var(--serif);border-top:1px solid #efc78399}
+.name span{color:var(--gold);font-size:3cqw}
+.kicker{display:flex;align-items:center;gap:12px;text-transform:uppercase;font-size:.72rem;letter-spacing:.16em;font-weight:650;color:#146361}
+.kicker:before{content:"";width:32px;height:2px;background:#b98534}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(2.75rem,5.25vw,4.65rem)/1.02 var(--serif);letter-spacing:-.045em;margin:21px 0 14px}
+.subtitle{font:italic clamp(1.25rem,2vw,1.68rem)/1.25 var(--serif);color:var(--teal)}
+.byline{font-weight:600;font-size:1.02rem;margin:23px 0 18px}
+.intro{color:#3a5154;line-height:1.72;max-width:53ch;font-size:1.06rem}
+.actions{gap:12px;flex-wrap:wrap;margin-top:28px}
+.actions a{display:flex;align-items:center;gap:16px;justify-content:center;border:1px solid var(--teal);padding:13px 21px;font-weight:600;font-size:.96rem;border-radius:4px}
+.actions a:first-child{background:var(--teal);color:white}
+.actions a:hover{background:var(--ink);color:white;text-decoration:none}
+.actions svg,.row svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7}
+#capitulo{border-top:1px solid var(--rule);padding:44px 0;display:grid;grid-template-columns:42% 1fr;gap:6%}
+h2{font:normal clamp(2rem,3.1vw,2.8rem)/1.1 var(--serif);letter-spacing:-.03em;margin:16px 0 20px}
+.lead{color:#40565a;max-width:40ch;line-height:1.65}
+.row{display:grid;grid-template-columns:38px 1fr 21px;align-items:center;padding:17px 0;gap:10px;border-bottom:1px solid var(--rule)}
+.row:first-child{padding-top:0}.row em{font:italic 1.14rem var(--serif);color:#87581a}
+.row strong{display:block;font:normal 1.32rem var(--serif)}
+.row small{display:block;color:#4c6567;font-size:.91rem;margin-top:5px}
+.row:hover{text-decoration:none}.row:hover strong{text-decoration:underline;text-underline-offset:4px}
+footer{border-top:1px solid var(--rule);padding:25px 0 36px;font-size:.86rem;gap:1rem;flex-wrap:wrap}
+footer a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:930px){.hero,#capitulo{grid-template-columns:39% 1fr;gap:5%}.book{width:95%}.actions a{font-size:.9rem;padding:12px;gap:8px}.intro{font-size:1rem}}
+@media(max-width:730px){header{padding:15px 0}.brand{font-size:1.04rem;gap:8px}.brand svg{width:35px}nav{font-size:.85rem;gap:16px}nav a:last-child{display:none}.hero,#capitulo{display:block;padding:30px 0}.book{width:min(57vw,244px);margin-bottom:38px}.hero article{text-align:center}.kicker,.actions{justify-content:center}h1{font-size:clamp(2.1rem,9.3vw,3rem);margin:14px 0 9px}.byline{justify-content:center;margin:14px 0;font-size:.96rem}.intro{margin:auto;font-size:.96rem}.actions{margin-top:20px;gap:8px}.actions a{padding:12px 10px;flex:1;white-space:nowrap;font-size:clamp(.77rem,3.55vw,.94rem)}#capitulo .kicker{justify-content:flex-start}.lead{margin-bottom:29px}.row{grid-template-columns:28px 1fr 20px}.row strong{font-size:1.17rem}.row small{font-size:.85rem}footer{display:grid}.subtitle{font-size:1.12rem}}
+@media(max-width:360px){.actions a{width:100%;flex:auto}.book{width:65vw}}
+</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><symbol id="flecha" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol></svg>
+<div class="wrap">
+<header>
+<div class="brand"><svg viewBox="0 0 46 31" fill="none" stroke="#075f5d" stroke-width="2" aria-hidden="true"><path d="M1 2Q12 16 45 16M1 8Q15 16 45 16M1 30Q12 16 45 16M1 24Q15 16 45 16"/><path stroke="#b98534" d="M1 16H45"/></svg>Cuadernos de econometría</div>
+<nav aria-label="En esta página"><a href="#capitulo">Contenido</a><a href="persistencia.html#trayectorias">Laboratorio</a></nav>
+</header>
+<main>
+<div class="hero">
+<div class="book" aria-hidden="true">
+<div class="stamp">ECONOMETRÍA &nbsp; / &nbsp; 01</div>
+<div class="booktitle">Pronósticos con<br>series de tiempo</div>
+<div class="sub">Modelos y aplicaciones en R y Python</div>
+<img src="curvas.svg" alt="">
+<div class="name">Andrés Alejandro Galvis Correa<span>2026</span></div>
+</div>
+<article id="presentación">
+<div class="kicker">Cuaderno 01 · Edición piloto</div>
+<h1>Pronósticos con<br>series de tiempo</h1>
+<p class="subtitle">Modelos y aplicaciones en R y Python</p>
+<p class="byline">Andrés Alejandro Galvis Correa</p>
+<p class="intro">¿Cuánto dura el efecto de un cambio inesperado? Aprende a construir un pronóstico, medir su incertidumbre y comprobar tus cálculos con datos de ejemplo.</p>
+<div class="actions">
+<a href="persistencia.html">Leer el capítulo <svg aria-hidden="true"><use href="#flecha"/></svg></a>
+<a href="pronosticos.pdf" download>Descargar PDF <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a>
+</div></article>
+</div>
+<section id="capitulo">
+<div><div class="kicker">Capítulo 1</div><h2>¿Cuánto persiste<br>una sorpresa?</h2>
+<p class="lead" id="cuánto-dura-un-aumento-inesperado">Una empresa suele cobrar 100 mil dólares al mes. Este mes cobra 120 mil. ¿Qué importe debería prever para el mes siguiente?</p></div>
+<div>
+<a class="row" href="persistencia.html#modelo"><em>01</em><div><strong>Del dato al modelo</strong><small>Interpreta el coeficiente de un modelo AR(1).</small></div><svg aria-hidden="true"><use href="#flecha"/></svg></a>
+<a class="row" href="persistencia.html#trayectorias"><em>02</em><div><strong>Laboratorio interactivo</strong><small>Compara dos trayectorias y sus intervalos de predicción.</small></div><svg aria-hidden="true"><use href="#flecha"/></svg></a>
+<a class="row" href="persistencia.html#programas"><em>03</em><div><strong>R y Python en el navegador</strong><small>Calcula los pronósticos de los próximos doce meses.</small></div><svg aria-hidden="true"><use href="#flecha"/></svg></a>
+<a class="row" href="persistencia.html#ejercicio"><em>04</em><div><strong>Ejercicio con solución</strong><small>Anticipa qué cambia al invertir el signo del coeficiente.</small></div><svg aria-hidden="true"><use href="#flecha"/></svg></a>
+</div>
+</section>
+</main>
+<footer><span>Andrés Alejandro Galvis Correa · 2026</span><a href="https://github.com/agalvis8307/laboratorio-libro-digital">Código fuente en GitHub</a></footer>
+</div></body></html>

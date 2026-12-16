@@ -1,7 +1,8 @@
 project:
   type: book
   output-dir: _book
-  resources: [laboratorio.js]
+  resources: [laboratorio.js, curvas.svg]
+  post-render: python3 portada.py
 book:
   title: "Pronósticos con series de tiempo"
   author: "Andrés Alejandro Galvis Correa"
@@ -15,6 +16,7 @@ format:
     css: estilo.css
     html-math-method: mathml
   typst:
+    template-partials: [typst-show.typ]
     papersize: a4
     fontsize: 12pt
     toc: false
